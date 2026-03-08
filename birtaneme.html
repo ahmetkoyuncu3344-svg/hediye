@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Sevgi Hediyesi</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url("bizim_avatar.png") no-repeat center center fixed;
+      background-size: contain; /* görsel tam ekran ama daha uzaktan */
+      background-color: black; /* boş kenarlar siyah */
+      overflow: hidden;
+      font-family: 'Courier New', cursive;
+      text-align: center;
+      color: white;
+    }
+    .poem {
+      position: fixed;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 24px;
+      font-weight: bold; /* yazılar kalın */
+      color: pink;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      text-shadow: 0 0 10px pink, 0 0 20px white;
+    }
+    h1 {
+      color: pink;
+      margin-top: 20px;
+      font-weight: bold; /* başlık kalın */
+    }
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 2s infinite;
+    }
+    @keyframes twinkle {
+      0%,100% { opacity: 0.2; box-shadow: 0 0 2px white; }
+      50% { opacity: 1; box-shadow: 0 0 10px white; }
+    }
+    .shooting-star {
+      position: absolute;
+      width: 2px;
+      height: 80px;
+      background: white;
+      opacity: 0;
+    }
+    @keyframes shoot-right {
+      from { top: -50px; left: 0; opacity: 1; }
+      to { top: 100%; left: 100%; opacity: 0; }
+    }
+    @keyframes shoot-left {
+      from { top: -50px; left: 100%; opacity: 1; }
+      to { top: 100%; left: 0; opacity: 0; }
+    }
+    @keyframes shoot-diagonal {
+      from { top: -50px; left: 50%; opacity: 1; }
+      to { top: 100%; left: 0; opacity: 0; }
+    }
+    iframe {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1>❤ Sevgilim için bir sürpriz ❤</h1>
+  <div id="poem" class="poem"></div>
+
+  <!-- Spotify müzik embed -->
+  <iframe style="border-radius:12px" 
+    src="https://open.spotify.com/embed/track/2lB8swV3T9yiXyU6OnZ3tY?utm_source=generator" 
+    width="300" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+  </iframe>
+
+  <script>
+    const poems = [
+      "Büyük aşklar zamana, kırgınlıklara ve mesafeye meydan okur.",
+      "Her şeyini kaybettiğini sanırsın ama gerçek aşk hep oradadır.",
+      "Ben bunu artık biliyorum.",
+      "Sen benim gerçek aşkım ve hayallerimsin...",
+      "Tıpkı yıldızların gerçekliği gibi...",
+      "Ya da seni hayatımın sonuna kadar hep seveceğim gibi."
+    ];
+
+    let index = 0;
+    const poemDiv = document.getElementById("poem");
+
+    // Şiir 2 saniye sonra başlasın
+    setTimeout(() => {
+      poemDiv.style.opacity = 1;
+      poemDiv.textContent = poems[index];
+      index++;
+      const interval = setInterval(() => {
+        if (index < poems.length) {
+          poemDiv.textContent = poems[index];
+          index++;
+        } else {
+          clearInterval(interval); // şiir bittiğinde dur
+        }
+      }, 4000); // her satır 4 saniye kalsın
+    }, 2000);
+
+    // Yıldızlar (parlayan)
+    function createStar() {
+      const star = document.createElement("div");
+      star.className = "star";
+      const size = Math.random() * 3 + 2;
+      star.style.width = size + "px";
+      star.style.height = size + "px";
+      star.style.left = Math.random() * window.innerWidth + "px";
+      star.style.top = Math.random() * window.innerHeight + "px";
+      document.body.appendChild(star);
+      setTimeout(() => star.remove(), 4000);
+    }
+    setInterval(createStar, 150);
+
+    // Kayan yıldız (farklı yönlerde)
+    function createShootingStar() {
+      const shootingStar = document.createElement("div");
+      shootingStar.className = "shooting-star";
+      shootingStar.style.left = Math.random() * window.innerWidth + "px";
+      shootingStar.style.top = Math.random() * window.innerHeight/2 + "px";
+
+      const directions = ["shoot-right", "shoot-left", "shoot-diagonal"];
+      const randomDirection = directions[Math.floor(Math.random() * directions.length)];
+      shootingStar.style.animation = randomDirection + " 2s linear forwards";
+
+      document.body.appendChild(shootingStar);
+      setTimeout(() => shootingStar.remove(), 2000);
+    }
+    setInterval(createShootingStar, 7000);
+  </script>
+</body>
+</html>
